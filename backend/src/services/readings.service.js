@@ -2,6 +2,7 @@ const pool = require('../config/db');
 const AppError = require('../utils/AppError');
 const { getSlotLabel, duplicateSlotMessage, VALID_SLOT_KEYS } = require('../constants/slots');
 const { isValidDateString } = require('../utils/date.util');
+const { invalidateUserReportCache } = require('./cache.service');
 
 const READING_SELECT = `
   id,
@@ -116,6 +117,7 @@ async function createReading(userId, { readingDate, slot, value }) {
        RETURNING ${READING_SELECT}`,
       [userId, readingDate, slot, value]
     );
+    await invalidateUserReportCache(userId);
     return formatReading(rows[0]);
   } catch (err) {
     if (err.code === '23505') {
@@ -149,6 +151,7 @@ async function updateReading(userId, readingId, { readingDate, slot, value }) {
        RETURNING ${READING_SELECT}`,
       [readingDate, slot, value, readingId, userId]
     );
+    await invalidateUserReportCache(userId);
     return formatReading(rows[0]);
   } catch (err) {
     if (err.code === '23505') {
@@ -170,6 +173,8 @@ async function deleteReading(userId, readingId) {
   if (rows.length === 0) {
     throw new AppError(404, 'Reading not found.');
   }
+
+  await invalidateUserReportCache(userId);
 
   return { deletedId: rows[0].id };
 }
