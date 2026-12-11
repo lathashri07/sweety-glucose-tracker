@@ -59,52 +59,52 @@ async function enforceDailySlotRules(userId, readingDate, slot, excludeReadingId
   }
 }
 
-async function listReadings(userId, filters = {}) {
-  const conditions = ['user_id = $1'];
-  const params = [userId];
+// async function listReadings(userId, filters = {}) {
+//   const conditions = ['user_id = $1'];
+//   const params = [userId];
 
-  if (filters.date) {
-    if (!isValidDateString(filters.date)) {
-      throw new AppError(400, 'Invalid date filter. Use YYYY-MM-DD.');
-    }
-    params.push(filters.date);
-    conditions.push(`reading_date = $${params.length}`);
-  }
+//   if (filters.date) {
+//     if (!isValidDateString(filters.date)) {
+//       throw new AppError(400, 'Invalid date filter. Use YYYY-MM-DD.');
+//     }
+//     params.push(filters.date);
+//     conditions.push(`reading_date = $${params.length}`);
+//   }
 
-  if (filters.startDate) {
-    if (!isValidDateString(filters.startDate)) {
-      throw new AppError(400, 'Invalid startDate filter. Use YYYY-MM-DD.');
-    }
-    params.push(filters.startDate);
-    conditions.push(`reading_date >= $${params.length}`);
-  }
+//   if (filters.startDate) {
+//     if (!isValidDateString(filters.startDate)) {
+//       throw new AppError(400, 'Invalid startDate filter. Use YYYY-MM-DD.');
+//     }
+//     params.push(filters.startDate);
+//     conditions.push(`reading_date >= $${params.length}`);
+//   }
 
-  if (filters.endDate) {
-    if (!isValidDateString(filters.endDate)) {
-      throw new AppError(400, 'Invalid endDate filter. Use YYYY-MM-DD.');
-    }
-    params.push(filters.endDate);
-    conditions.push(`reading_date <= $${params.length}`);
-  }
+//   if (filters.endDate) {
+//     if (!isValidDateString(filters.endDate)) {
+//       throw new AppError(400, 'Invalid endDate filter. Use YYYY-MM-DD.');
+//     }
+//     params.push(filters.endDate);
+//     conditions.push(`reading_date <= $${params.length}`);
+//   }
 
-  if (filters.slot) {
-    if (!VALID_SLOT_KEYS.includes(filters.slot)) {
-      throw new AppError(400, 'Invalid slot filter.');
-    }
-    params.push(filters.slot);
-    conditions.push(`slot = $${params.length}`);
-  }
+//   if (filters.slot) {
+//     if (!VALID_SLOT_KEYS.includes(filters.slot)) {
+//       throw new AppError(400, 'Invalid slot filter.');
+//     }
+//     params.push(filters.slot);
+//     conditions.push(`slot = $${params.length}`);
+//   }
 
-  const query = `
-    SELECT ${READING_SELECT}
-    FROM readings
-    WHERE ${conditions.join(' AND ')}
-    ORDER BY reading_date DESC, ${SLOT_ORDER_SQL} ASC
-  `;
+//   const query = `
+//     SELECT ${READING_SELECT}
+//     FROM readings
+//     WHERE ${conditions.join(' AND ')}
+//     ORDER BY reading_date DESC, ${SLOT_ORDER_SQL} ASC
+//   `;
 
-  const { rows } = await pool.query(query, params);
-  return rows.map(formatReading);
-}
+//   const { rows } = await pool.query(query, params);
+//   return rows.map(formatReading);
+// }
 
 async function createReading(userId, { readingDate, slot, value }) {
   await enforceDailySlotRules(userId, readingDate, slot);
@@ -174,9 +174,102 @@ async function deleteReading(userId, readingId) {
   return { deletedId: rows[0].id };
 }
 
+function buildFilterClause(userId, filters = {}) {
+  const conditions = ['user_id = $1'];
+  const params = [userId];
+
+  if (filters.date) {
+    if (!isValidDateString(filters.date)) {
+      throw new AppError(400, 'Invalid date filter. Use YYYY-MM-DD.');
+    }
+    params.push(filters.date);
+    conditions.push(`reading_date = $${params.length}`);
+  }
+
+  if (filters.startDate) {
+    if (!isValidDateString(filters.startDate)) {
+      throw new AppError(400, 'Invalid startDate filter. Use YYYY-MM-DD.');
+    }
+    params.push(filters.startDate);
+    conditions.push(`reading_date >= $${params.length}`);
+  }
+
+  if (filters.endDate) {
+    if (!isValidDateString(filters.endDate)) {
+      throw new AppError(400, 'Invalid endDate filter. Use YYYY-MM-DD.');
+    }
+    params.push(filters.endDate);
+    conditions.push(`reading_date <= $${params.length}`);
+  }
+
+  if (filters.slot) {
+    if (!VALID_SLOT_KEYS.includes(filters.slot)) {
+      throw new AppError(400, 'Invalid slot filter.');
+    }
+    params.push(filters.slot);
+    conditions.push(`slot = $${params.length}`);
+  }
+
+  return {
+    whereSql: conditions.join(' AND '),
+    params,
+  };
+}
+
+async function listReadings(userId, filters = {}) {
+  const { whereSql, params } = buildFilterClause(userId, filters);
+
+  const query = `
+    SELECT ${READING_SELECT}
+    FROM readings
+    WHERE ${whereSql}
+    ORDER BY reading_date DESC, ${SLOT_ORDER_SQL} ASC
+  `;
+
+  const { rows } = await pool.query(query, params);
+  return rows.map(formatReading);
+}
+
+async function listReadingsPaginated(userId, filters = {}, { page = 1, limit = 20 } = {}) {
+  const { whereSql, params } = buildFilterClause(userId, filters);
+  const offset = (page - 1) * limit;
+
+  const countResult = await pool.query(
+    `SELECT COUNT(*)::int AS total FROM readings WHERE ${whereSql}`,
+    params
+  );
+  const total = countResult.rows[0].total;
+  const totalPages = total === 0 ? 1 : Math.ceil(total / limit);
+
+  const dataParams = [...params, limit, offset];
+  const dataQuery = `
+    SELECT ${READING_SELECT}
+    FROM readings
+    WHERE ${whereSql}
+    ORDER BY reading_date DESC, ${SLOT_ORDER_SQL} ASC
+    LIMIT $${dataParams.length - 1}
+    OFFSET $${dataParams.length}
+  `;
+
+  const { rows } = await pool.query(dataQuery, dataParams);
+
+  return {
+    data: rows.map(formatReading),
+    pagination: {
+      page,
+      limit,
+      total,
+      totalPages,
+      hasNextPage: page < totalPages,
+      hasPrevPage: page > 1,
+    },
+  };
+}
+
 module.exports = {
   listReadings,
   createReading,
   updateReading,
   deleteReading,
+  listReadingsPaginated
 };

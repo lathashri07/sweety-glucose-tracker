@@ -79,8 +79,35 @@ function validateReadingId(rawId) {
   return id;
 }
 
+function validatePaginationQuery(query = {}) {
+  const rawPage = query.page;
+  const rawLimit = query.limit;
+
+  let page = 1;
+  let limit = 20;
+
+  if (rawPage !== undefined && rawPage !== '') {
+    const parsedPage = Number(rawPage);
+    if (!Number.isInteger(parsedPage) || parsedPage < 1) {
+      throw new AppError(400, 'Page must be a positive whole number.');
+    }
+    page = parsedPage;
+  }
+
+  if (rawLimit !== undefined && rawLimit !== '') {
+    const parsedLimit = Number(rawLimit);
+    if (!Number.isInteger(parsedLimit) || parsedLimit < 1 || parsedLimit > 200) {
+      throw new AppError(400, 'Limit must be a whole number between 1 and 200.');
+    }
+    limit = parsedLimit;
+  }
+
+  return { page, limit };
+}
+
 module.exports = {
   validateReadingInput,
   validateReadingId,
   parseWholeGlucoseValue,
+  validatePaginationQuery,
 };

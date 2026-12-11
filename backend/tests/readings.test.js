@@ -33,6 +33,47 @@ afterAll(async () => {
 });
 
 describe('Readings API', () => {
+    test('paginates readings with page and limit parameters', async () => {
+    const token = await createUserAndToken('paged@sweety.app', 'Paged User');
+
+    // Insert 25 readings across past days
+    for (let i = 1; i <= 25; i += 1) {
+      const res = await request(app)
+        .post('/api/readings')
+        .set('Authorization', `Bearer ${token}`)
+        .send({ readingDate: getPastDate(i), slot: 'morning_fasting', value: 100 + i });
+      expect(res.status).toBe(201);
+    }
+
+    const page1 = await request(app)
+      .get('/api/readings?page=1&limit=20')
+      .set('Authorization', `Bearer ${token}`);
+    expect(page1.status).toBe(200);
+    expect(page1.body.data).toHaveLength(20);
+    expect(page1.body.pagination).toEqual({
+      page: 1,
+      limit: 20,
+      total: 25,
+      totalPages: 2,
+      hasNextPage: true,
+      hasPrevPage: false,
+    });
+
+    const page2 = await request(app)
+      .get('/api/readings?page=2&limit=20')
+      .set('Authorization', `Bearer ${token}`);
+    expect(page2.status).toBe(200);
+    expect(page2.body.data).toHaveLength(5);
+    expect(page2.body.pagination).toEqual({
+      page: 2,
+      limit: 20,
+      total: 25,
+      totalPages: 2,
+      hasNextPage: false,
+      hasPrevPage: true,
+    });
+  });
+    
   test('requires authentication', async () => {
     const res = await request(app).get('/api/readings');
     expect(res.status).toBe(401);

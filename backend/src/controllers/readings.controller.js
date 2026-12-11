@@ -1,15 +1,24 @@
-const { validateReadingInput, validateReadingId } = require('../validators/readings.validator');
+const {
+  validateReadingInput,
+  validateReadingId,
+  validatePaginationQuery,
+} = require('../validators/readings.validator');
 const readingsService = require('../services/readings.service');
 
 async function list(req, res, next) {
   try {
-    const readings = await readingsService.listReadings(req.userId, {
-      date: req.query.date,
-      startDate: req.query.startDate,
-      endDate: req.query.endDate,
-      slot: req.query.slot,
-    });
-    return res.status(200).json({ data: readings });
+    const pagination = validatePaginationQuery(req.query);
+    const result = await readingsService.listReadingsPaginated(
+      req.userId,
+      {
+        date: req.query.date,
+        startDate: req.query.startDate,
+        endDate: req.query.endDate,
+        slot: req.query.slot,
+      },
+      pagination
+    );
+    return res.status(200).json(result);
   } catch (error) {
     return next(error);
   }

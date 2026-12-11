@@ -6,6 +6,7 @@ import { fetchReportsRequest } from '../api/reports.api';
 import ReportSummaryCard from '../components/ReportSummaryCard';
 import { formatDisplayDate, getTodayDateString, shiftDateString } from '../utils/date';
 import { getGlucoseStatus } from '../utils/glucose';
+import GlucoseChart from '../components/GlucoseChart';
 
 export default function ReportsPage() {
   const today = getTodayDateString();
@@ -123,6 +124,11 @@ export default function ReportsPage() {
           loading={loading}
         />
       </div>
+
+      <GlucoseChart
+        monthToDateRange={reportData?.monthToDate}
+        monthlyRange={reportData?.monthly}
+      />
 
       {/* Daily Readings Slot Breakdown */}
       <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs">
