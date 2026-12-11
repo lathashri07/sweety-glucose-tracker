@@ -24,8 +24,32 @@ function isValidDateString(value) {
   );
 }
 
+function pad2(num) {
+  return String(num).padStart(2, '0');
+}
+
+function getReportDateRanges(selectedDate) {
+  const [year, month] = selectedDate.split('-').map(Number);
+
+  const monthToDateStart = `${year}-${pad2(month)}-01`;
+
+  const prevYear = month === 1 ? year - 1 : year;
+  const prevMonth = month === 1 ? 12 : month - 1;
+  const prevMonthLastDay = new Date(prevYear, prevMonth, 0).getDate();
+
+  const prevMonthStart = `${prevYear}-${pad2(prevMonth)}-01`;
+  const prevMonthEnd = `${prevYear}-${pad2(prevMonth)}-${pad2(prevMonthLastDay)}`;
+
+  return {
+    daily: { startDate: selectedDate, endDate: selectedDate },
+    monthToDate: { startDate: monthToDateStart, endDate: selectedDate },
+    monthly: { startDate: prevMonthStart, endDate: prevMonthEnd },
+  };
+}
+
 module.exports = {
   formatLocalDate,
   getTodayDateString,
   isValidDateString,
+  getReportDateRanges,
 };
