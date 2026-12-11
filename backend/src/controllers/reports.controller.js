@@ -15,7 +15,11 @@ async function getReports(req, res, next) {
       throw new AppError(400, 'Date cannot be in the future.');
     }
 
-    const report = await reportsService.getReports(req.userId, selectedDate);
+    const { report, cacheStatus } = await reportsService.getReportsWithCache(
+    req.userId,
+    selectedDate
+    );
+    res.set('X-Cache', cacheStatus);
     return res.status(200).json(report);
   } catch (error) {
     return next(error);
