@@ -58,6 +58,19 @@ describe('Daily reminder job service', () => {
       readingCount: 2,
       remaining: 2,
     });
+
+    const incompleteNotifications = await request(app)
+      .get('/api/notifications')
+      .set('Authorization', `Bearer ${user1.body.token}`);
+    expect(incompleteNotifications.status).toBe(200);
+    expect(incompleteNotifications.body.unreadCount).toBe(1);
+    expect(incompleteNotifications.body.data[0].message).toContain('2/4 glucose readings');
+
+    const completeNotifications = await request(app)
+      .get('/api/notifications')
+      .set('Authorization', `Bearer ${user2.body.token}`);
+    expect(completeNotifications.status).toBe(200);
+    expect(completeNotifications.body.data).toHaveLength(0);
   });
 });
 

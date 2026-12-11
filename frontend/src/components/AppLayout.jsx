@@ -1,6 +1,7 @@
 import { Activity, BarChart3, LayoutDashboard, LogOut } from 'lucide-react';
 import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import NotificationBell from './NotificationBell';
 
 export default function AppLayout() {
   const { user, logout } = useAuth();
@@ -39,6 +40,7 @@ export default function AppLayout() {
           </div>
 
           <div className="flex items-center gap-3">
+            <NotificationBell />
             <div className="hidden sm:flex flex-col items-end">
               <span className="text-sm font-medium text-slate-800">{user?.name}</span>
               <span className="text-xs text-slate-500">{user?.email}</span>
