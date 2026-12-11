@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Activity, AlertCircle, Eye, EyeOff } from 'lucide-react';
+import { AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
+import greenHeartIcon from '../assets/Green_Heart .png';
 import { getErrorMessage } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 
@@ -44,9 +45,11 @@ export default function LoginPage() {
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
       <div className="w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-8">
         <div className="flex flex-col items-center text-center mb-6">
-          <div className="h-12 w-12 rounded-xl bg-teal-600 text-white flex items-center justify-center mb-3 shadow-xs">
-            <Activity className="h-6 w-6" />
-          </div>
+          <img
+            src={greenHeartIcon}
+            alt="Sweety logo"
+            className="h-14 w-14 rounded-2xl object-contain mb-3 shadow-xs"
+          />
           <h1 className="text-2xl font-bold text-slate-900">Welcome back to Sweety</h1>
           <p className="mt-1 text-sm text-slate-600">
             Sign in to track your daily blood glucose readings.
@@ -75,7 +78,7 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
+              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-tulasi-500 focus:border-tulasi-500"
             />
           </div>
 
@@ -91,7 +94,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 pr-10 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 pr-10 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-tulasi-500 focus:border-tulasi-500"
               />
               <button
                 type="button"
@@ -107,7 +110,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-700 disabled:opacity-60 transition-colors cursor-pointer"
+            className="w-full rounded-xl bg-tulasi-600 tulasi-shine px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60 cursor-pointer"
           >
             {submitting ? 'Signing in...' : 'Log in'}
           </button>
@@ -124,7 +127,7 @@ export default function LoginPage() {
 
           <p className="text-center text-sm text-slate-600">
             New to Sweety?{' '}
-            <Link to="/register" className="font-semibold text-teal-700 hover:text-teal-800">
+            <Link to="/register" className="font-semibold text-tulasi-700 hover:text-tulasi-800">
               Create an account
             </Link>
           </p>

@@ -19,7 +19,7 @@ export function getGlucoseStatus(value) {
   if (value <= 140) {
     return {
       label: 'In range',
-      badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      badgeClass: 'bg-tulasi-50 text-tulasi-700 border-tulasi-200',
     };
   }
   if (value <= 180) {

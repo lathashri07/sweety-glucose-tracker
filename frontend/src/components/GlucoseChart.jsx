@@ -31,7 +31,7 @@ function CustomTooltip({ active, payload }) {
     <div className="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 shadow-md text-xs">
       <p className="font-semibold text-slate-900">{formatDisplayDate(point.readingDate)}</p>
       <p className="text-slate-500 mt-0.5">{point.slotLabel}</p>
-      <p className="mt-1 text-sm font-bold text-teal-700">{point.value} mg/dl</p>
+      <p className="mt-1 text-sm font-bold text-tulasi-700">{point.value} mg/dl</p>
     </div>
   );
 }
@@ -101,7 +101,7 @@ export default function GlucoseChart({ monthToDateRange, monthlyRange }) {
             onClick={() => setMode('monthToDate')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
               mode === 'monthToDate'
-                ? 'bg-white text-teal-700 shadow-xs'
+                ? 'bg-white text-tulasi-700 shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -112,7 +112,7 @@ export default function GlucoseChart({ monthToDateRange, monthlyRange }) {
             onClick={() => setMode('monthly')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
               mode === 'monthly'
-                ? 'bg-white text-teal-700 shadow-xs'
+                ? 'bg-white text-tulasi-700 shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -155,16 +155,16 @@ export default function GlucoseChart({ monthToDateRange, monthlyRange }) {
               />
               <ReferenceLine
                 y={140}
-                stroke="#0d9488"
+                stroke="#28b808"
                 strokeDasharray="4 4"
-                label={{ value: '140', position: 'insideTopLeft', fill: '#0f766e', fontSize: 11 }}
+                label={{ value: '140', position: 'insideTopLeft', fill: '#166e03', fontSize: 11 }}
               />
               <Line
                 type="monotone"
                 dataKey="value"
-                stroke="#0d9488"
-                strokeWidth={2.5}
-                dot={{ r: 3, fill: '#0d9488' }}
+                stroke="#1b8504"
+                strokeWidth={2.75}
+                dot={{ r: 3.5, fill: '#28b808', stroke: '#166e03', strokeWidth: 1 }}
                 activeDot={{ r: 5 }}
               />
             </LineChart>

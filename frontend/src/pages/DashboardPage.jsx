@@ -13,6 +13,7 @@ import ReadingFormModal from '../components/ReadingFormModal';
 import ReadingsTable from '../components/ReadingsTable';
 import { useAuth } from '../context/AuthContext';
 import { getTodayDateString } from '../utils/date';
+import { SLOTS } from '../utils/glucose';
 
 export default function DashboardPage() {
   const { user } = useAuth();
@@ -158,8 +159,13 @@ export default function DashboardPage() {
 
         <button
           type="button"
-          onClick={() => openAddModal('morning_fasting')}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-700 shadow-xs transition-colors cursor-pointer"
+          onClick={() => {
+            const firstOpenSlot = SLOTS.find(
+              (s) => !dayReadings.some((r) => r.slot === s.key)
+            );
+            openAddModal(firstOpenSlot ? firstOpenSlot.key : 'morning_fasting');
+          }}
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-tulasi-600 tulasi-shine px-4 py-2.5 text-sm font-semibold text-white cursor-pointer"
         >
           <Plus className="h-4 w-4" />
           <span>Add Reading</span>
@@ -169,7 +175,7 @@ export default function DashboardPage() {
       {feedback && (
         <div
           role="status"
-          className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800"
+          className="flex items-center gap-2 rounded-xl border border-tulasi-200 bg-tulasi-50 px-4 py-3 text-sm font-medium text-tulasi-800"
         >
           <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>{feedback}</span>
@@ -192,8 +198,6 @@ export default function DashboardPage() {
         dayReadings={dayReadings}
         loading={loadingDay}
         onAddForSlot={openAddModal}
-        onEdit={openEditModal}
-        onDelete={setReadingToDelete}
       />
 
       <ReadingsTable

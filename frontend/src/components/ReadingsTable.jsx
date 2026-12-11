@@ -38,7 +38,7 @@ export default function ReadingsTable({
             id="slotFilter"
             value={slotFilter}
             onChange={(e) => onSlotFilterChange(e.target.value)}
-            className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"
+            className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-tulasi-500"
           >
             <option value="">All slots</option>
             {SLOTS.map((s) => (
@@ -109,7 +109,7 @@ export default function ReadingsTable({
                             type="button"
                             onClick={() => onEdit(reading)}
                             aria-label="Edit reading"
-                            className="p-1.5 rounded-lg text-slate-500 hover:text-teal-700 hover:bg-teal-50 cursor-pointer"
+                            className="p-1.5 rounded-lg text-slate-500 hover:text-tulasi-700 hover:bg-tulasi-50 cursor-pointer"
                           >
                             <Pencil className="h-4 w-4" />
                           </button>

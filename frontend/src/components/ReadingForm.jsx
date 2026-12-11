@@ -95,7 +95,7 @@ export default function ReadingForm({
               setFieldErrors((prev) => ({ ...prev, readingDate: '' }));
             }
           }}
-          className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
+          className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-tulasi-500 focus:border-tulasi-500"
         />
         {fieldErrors.readingDate && (
           <p role="alert" className="mt-1 text-xs font-medium text-red-600">
@@ -118,7 +118,7 @@ export default function ReadingForm({
               setFieldErrors((prev) => ({ ...prev, slot: '' }));
             }
           }}
-          className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
+          className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-tulasi-500 focus:border-tulasi-500"
         >
           {SLOTS.map((s) => (
             <option key={s.key} value={s.key}>
@@ -151,7 +151,7 @@ export default function ReadingForm({
               setFieldErrors((prev) => ({ ...prev, value: '' }));
             }
           }}
-          className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
+          className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-tulasi-500 focus:border-tulasi-500"
         />
         <p className="mt-1 text-xs text-slate-500">
           Enter a whole number between 40 and 600 mg/dl.
@@ -177,7 +177,7 @@ export default function ReadingForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="px-4 py-2 rounded-xl bg-teal-600 text-sm font-semibold text-white hover:bg-teal-700 disabled:opacity-60 transition-colors cursor-pointer"
+          className="px-4 py-2 rounded-xl bg-tulasi-600 tulasi-shine text-sm font-semibold text-white disabled:opacity-60 cursor-pointer"
         >
           {isSubmitting
             ? 'Saving...'
