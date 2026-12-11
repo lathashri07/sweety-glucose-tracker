@@ -20,6 +20,9 @@ export default function DashboardPage() {
   const [selectedDate, setSelectedDate] = useState(getTodayDateString());
   const [slotFilter, setSlotFilter] = useState('');
 
+  const [page, setPage] = useState(1);
+  const [pagination, setPagination] = useState(null);
+
   const [dayReadings, setDayReadings] = useState([]);
   const [allReadings, setAllReadings] = useState([]);
   const [loadingDay, setLoadingDay] = useState(true);
@@ -51,26 +54,33 @@ export default function DashboardPage() {
     }
   }, []);
 
-  const loadAllReadings = useCallback(async (slot) => {
-    setLoadingAll(true);
-    try {
-      const params = slot ? { slot } : {};
-      const res = await fetchReadingsRequest(params);
-      setAllReadings(res.data || []);
-    } catch (err) {
-      setPageError(getErrorMessage(err, 'Failed to load reading history.'));
-    } finally {
-      setLoadingAll(false);
+  const loadAllReadings = useCallback(async (slot, targetPage) => {
+  setLoadingAll(true);
+  try {
+    const params = { page: targetPage, limit: 20 };
+    if (slot) params.slot = slot;
+    const res = await fetchReadingsRequest(params);
+    const rows = res.data || [];
+    setAllReadings(rows);
+    setPagination(res.pagination || null);
+
+    if (rows.length === 0 && targetPage > 1) {
+      setPage(targetPage - 1);
     }
-  }, []);
+  } catch (err) {
+    setPageError(getErrorMessage(err, 'Failed to load reading history.'));
+  } finally {
+    setLoadingAll(false);
+  }
+}, []);
 
   useEffect(() => {
     loadDayReadings(selectedDate);
   }, [selectedDate, loadDayReadings]);
 
   useEffect(() => {
-    loadAllReadings(slotFilter);
-  }, [slotFilter, loadAllReadings]);
+    loadAllReadings(slotFilter, page);
+  }, [slotFilter, page, loadAllReadings]);
 
   const showToast = (msg) => {
     setFeedback(msg);
@@ -80,7 +90,7 @@ export default function DashboardPage() {
   const refreshData = async () => {
     await Promise.all([
       loadDayReadings(selectedDate),
-      loadAllReadings(slotFilter),
+      loadAllReadings(slotFilter, page),
     ]);
   };
 
@@ -190,7 +200,12 @@ export default function DashboardPage() {
         readings={allReadings}
         loading={loadingAll}
         slotFilter={slotFilter}
-        onSlotFilterChange={setSlotFilter}
+        onSlotFilterChange={(newSlot) => {
+            setSlotFilter(newSlot);
+            setPage(1);
+      }}
+        pagination={pagination}
+        onPageChange={setPage}
         onEdit={openEditModal}
         onDelete={setReadingToDelete}
       />
