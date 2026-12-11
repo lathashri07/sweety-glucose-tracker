@@ -19,7 +19,7 @@ async function ensureTestDbReady() {
 
 async function resetDatabase() {
   await ensureTestDbReady();
-  await pool.query('TRUNCATE TABLE readings, users RESTART IDENTITY CASCADE');
+  await pool.query('TRUNCATE TABLE notifications, readings, users RESTART IDENTITY CASCADE');
 }
 
 async function closeDatabase() {
