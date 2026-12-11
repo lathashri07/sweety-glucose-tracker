@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { AlertCircle, Calendar, ChevronLeft, ChevronRight, Clock, PlusCircle } from 'lucide-react';
+import { AlertCircle, ChevronLeft, ChevronRight, Clock, PlusCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getErrorMessage } from '../api/client';
 import { fetchReportsRequest } from '../api/reports.api';
@@ -47,7 +47,7 @@ export default function ReportsPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setSelectedDate(shiftDateString(selectedDate, -1))}
@@ -57,19 +57,16 @@ export default function ReportsPage() {
             <ChevronLeft className="h-4 w-4" />
           </button>
 
-          <div className="relative">
-            <Calendar className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="date"
-              aria-label="Select report date"
-              max={today}
-              value={selectedDate}
-              onChange={(e) => {
-                if (e.target.value) setSelectedDate(e.target.value);
-              }}
-              className="rounded-xl border border-slate-200 bg-white pl-9 pr-3 py-1.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"
-            />
-          </div>
+          <input
+            type="date"
+            aria-label="Select report date"
+            max={today}
+            value={selectedDate}
+            onChange={(e) => {
+              if (e.target.value) setSelectedDate(e.target.value);
+            }}
+            className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-tulasi-500"
+          />
 
           <button
             type="button"
@@ -85,7 +82,7 @@ export default function ReportsPage() {
             <button
               type="button"
               onClick={() => setSelectedDate(today)}
-              className="px-3 py-1.5 rounded-xl border border-teal-200 bg-teal-50 text-xs font-semibold text-teal-700 hover:bg-teal-100 cursor-pointer"
+              className="px-3 py-1.5 rounded-xl border border-tulasi-200 bg-tulasi-50 text-xs font-semibold text-tulasi-700 hover:bg-tulasi-100 cursor-pointer"
             >
               Today
             </button>
@@ -132,7 +129,7 @@ export default function ReportsPage() {
 
       {/* Daily Readings Slot Breakdown */}
       <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs">
-        <div className="flex items-center justify-between gap-3 pb-4 border-b border-slate-100">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
           <div>
             <h2 className="text-lg font-bold text-slate-900">
               Readings for {formatDisplayDate(selectedDate)}
@@ -143,7 +140,7 @@ export default function ReportsPage() {
           </div>
           <Link
             to="/dashboard"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 hover:text-teal-800"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-tulasi-700 hover:text-tulasi-800"
           >
             <PlusCircle className="h-4 w-4" />
             <span>Manage Readings</span>
@@ -176,7 +173,7 @@ export default function ReportsPage() {
                   className="py-3.5 flex items-center justify-between gap-4"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="h-2.5 w-2.5 rounded-full bg-teal-500" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-tulasi-500" />
                     <span className="text-sm font-medium text-slate-800">
                       {reading.slotLabel}
                     </span>

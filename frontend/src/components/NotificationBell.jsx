@@ -116,16 +116,16 @@ export default function NotificationBell() {
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden z-50">
+        <div className="absolute -right-11 sm:right-0 mt-2 w-[min(22rem,calc(100vw-2rem))] sm:w-96 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden z-50">
           {/* Chat Header */}
-          <div className="bg-teal-600 text-white px-4 py-3 flex items-center justify-between">
+          <div className="bg-tulasi-600 tulasi-shine-surface text-white px-4 py-3 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="h-8 w-8 rounded-full bg-white/15 flex items-center justify-center">
                 <Bot className="h-4 w-4" />
               </div>
               <div>
                 <p className="text-sm font-semibold leading-tight">Sweety Assistant</p>
-                <p className="text-[11px] text-teal-100">Daily Glucose Reminders</p>
+                <p className="text-[11px] text-tulasi-100">Daily Glucose Reminders</p>
               </div>
             </div>
 
@@ -154,7 +154,7 @@ export default function NotificationBell() {
           </div>
 
           {statusNote && (
-            <div className="bg-teal-50 border-b border-teal-100 px-4 py-1.5 text-[11px] font-medium text-teal-700">
+            <div className="bg-tulasi-50 border-b border-tulasi-100 px-4 py-1.5 text-[11px] font-medium text-tulasi-700">
               {statusNote}
             </div>
           )}
@@ -168,7 +168,7 @@ export default function NotificationBell() {
               </div>
             ) : items.length === 0 ? (
               <div className="py-8 px-4 text-center">
-                <Sparkles className="h-6 w-6 text-teal-600 mx-auto mb-2" />
+                <Sparkles className="h-6 w-6 text-tulasi-600 mx-auto mb-2" />
                 <p className="text-sm font-semibold text-slate-800">All caught up!</p>
                 <p className="text-xs text-slate-500 mt-1">
                   No pending reminders yet. Click <strong>Check</strong> above to run a
@@ -178,7 +178,7 @@ export default function NotificationBell() {
             ) : (
               items.map((item) => (
                 <div key={item.id} className="flex items-start gap-2.5">
-                  <div className="h-7 w-7 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="h-7 w-7 rounded-full bg-tulasi-100 text-tulasi-700 flex items-center justify-center shrink-0 mt-0.5">
                     <Bot className="h-3.5 w-3.5" />
                   </div>
 
@@ -189,13 +189,13 @@ export default function NotificationBell() {
                     className={`flex-1 rounded-2xl rounded-tl-xs px-3.5 py-2.5 border text-xs transition-colors ${
                       item.isRead
                         ? 'bg-white border-slate-200 text-slate-700'
-                        : 'bg-teal-50/70 border-teal-200 text-slate-900 cursor-pointer'
+                        : 'bg-tulasi-50/70 border-tulasi-200 text-slate-900 cursor-pointer'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-1">
                       <span className="font-semibold text-slate-900">{item.title}</span>
                       {!item.isRead && (
-                        <span className="h-2 w-2 rounded-full bg-teal-600 shrink-0" />
+                        <span className="h-2 w-2 rounded-full bg-tulasi-500 shadow-[0_0_6px_rgba(40,184,8,0.65)] shrink-0" />
                       )}
                     </div>
 
@@ -211,7 +211,7 @@ export default function NotificationBell() {
                           setOpen(false);
                           navigate('/dashboard');
                         }}
-                        className="font-semibold text-teal-700 hover:text-teal-800 cursor-pointer"
+                        className="font-semibold text-tulasi-700 hover:text-tulasi-800 cursor-pointer"
                       >
                         Log reading →
                       </button>

@@ -11,7 +11,7 @@ export default function ReportSummaryCard({ title, subtitle, report, loading }) 
   return (
     <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
       <div>
-        <div className="flex items-start justify-between gap-2">
+        <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
             <h2 className="text-base font-bold text-slate-900">{title}</h2>
             <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>
@@ -38,8 +38,8 @@ export default function ReportSummaryCard({ title, subtitle, report, loading }) 
           </div>
         ) : (
           <div className="mt-5 grid grid-cols-2 gap-3">
-            <div className="rounded-xl bg-teal-50/70 border border-teal-100 p-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-teal-700">
+            <div className="rounded-xl bg-tulasi-50/70 border border-tulasi-100 p-3">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-tulasi-700">
                 Average
               </p>
               <p className="mt-1 text-xl font-bold text-slate-900">
